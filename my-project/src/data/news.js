@@ -157,42 +157,6 @@ export const newsItems = [
     height: 859,
   },
   {
-    id: "prombi-twisty-bites",
-    category: "FED",
-    title: "PROMBI – Twisty Bites",
-    dateStart: "2026-05-06",
-    dateLabel: "6–11 Mei 2026",
-    description:
-      "Twisty Bites memperkenalkan camilan berbahan ubi ungu dan ayam dengan jadwal pengantaran pada 13 Mei.",
-    image: "/news/prombi-twisty-bites.webp",
-    width: 649,
-    height: 856,
-  },
-  {
-    id: "prombi-laris-manis88",
-    category: "FED",
-    title: "PROMBI – Laris Manis88",
-    dateStart: "2026-05-06",
-    dateLabel: "6–12 Mei 2026",
-    description:
-      "Laris Manis88 menghadirkan gyoza dan es ubi ungu pada periode pemesanan kedua di bulan Mei.",
-    image: "/news/prombi-laris-manis88.webp",
-    width: 642,
-    height: 856,
-  },
-  {
-    id: "prombi-risol-king",
-    category: "FED",
-    title: "PROMBI – Risol King",
-    dateStart: "2026-05-04",
-    dateLabel: "4–11 Mei 2026",
-    description:
-      "Pada periode pemesanan kedua, Risol King menawarkan risol mentai dan mayo dalam pilihan satuan atau paket.",
-    image: "/news/prombi-risol-king.webp",
-    width: 642,
-    height: 853,
-  },
-  {
     id: "hari-pendidikan-nasional",
     category: "CCO",
     title: "Hari Pendidikan Nasional",
@@ -267,35 +231,5 @@ export const newsItems = [
     image: "/news/pdh-day.webp",
     width: 675,
     height: 856,
-  },
-  {
-    id: "prombi-nyawit",
-    category: "FED",
-    title: "PROMBI – Nyawit",
-    description:
-      "Nyawit memperkenalkan tiga isian roti lapis, mulai dari telur, daging sapi, hingga kombinasi keduanya.",
-    image: "/news/prombi-nyawit.webp",
-    width: 643,
-    height: 847,
-  },
-  {
-    id: "prombi-nice-sports",
-    category: "FED",
-    title: "PROMBI – Nice Sports",
-    description:
-      "Nice Sports memperkenalkan layanan pembuatan jersey olahraga dengan desain khusus untuk tim dan komunitas.",
-    image: "/news/prombi-nice-sports.webp",
-    width: 652,
-    height: 853,
-  },
-  {
-    id: "prombi-juwalin-cloud",
-    category: "FED",
-    title: "PROMBI – Juwalin Cloud",
-    description:
-      "Edisi PROMBI dari FED ini mengenalkan pilihan paket server virtual (VPS) dan aplikasi premium dari Juwalin Cloud.",
-    image: "/news/prombi-juwalin-cloud.webp",
-    width: 649,
-    height: 862,
   },
 ];
