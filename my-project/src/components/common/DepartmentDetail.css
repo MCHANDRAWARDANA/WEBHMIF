@@ -1,7 +1,9 @@
 .department-detail-page {
   --accent: #fee83c;
+  --hero-gap: clamp(12px, min(3vw, 3svh), 40px);
+  --hero-space: calc(100svh - var(--site-header-height) - var(--hero-gap));
   min-height: calc(100svh - var(--site-header-height));
-  padding: clamp(16px, 3vw, 40px) 0 clamp(48px, 6vw, 80px);
+  padding: var(--hero-gap) 0 clamp(48px, 6vw, 80px);
   background: #000;
   color: #fff;
 }
@@ -17,9 +19,10 @@
   display: flex;
   align-items: flex-end;
   isolation: isolate;
-  min-height: 400px;
+  min-height: min(400px, var(--hero-space));
+  max-height: var(--hero-space);
   aspect-ratio: 16 / 9;
-  background: #080808;
+  background: #000;
 }
 
 .department-detail-hero-image {
@@ -29,7 +32,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 25%;
+  object-position: var(--hero-position, center 8%);
 }
 
 .department-detail-hero::after {
@@ -42,6 +45,7 @@
 
 .department-detail-back {
   position: absolute;
+  z-index: 1;
   top: 16px;
   left: 16px;
   display: grid;
@@ -70,12 +74,12 @@
 .department-detail-hero-content {
   width: 100%;
   min-width: 0;
-  padding: clamp(20px, 3vw, 40px);
+  padding: clamp(16px, min(3vw, 4svh), 40px);
 }
 
 .department-detail-hero-info {
   max-width: 360px;
-  margin-bottom: 24px;
+  margin-bottom: clamp(12px, 2.5svh, 24px);
 }
 
 .department-detail-badge,
@@ -109,7 +113,7 @@
 .department-detail-title {
   margin: 0;
   font-family: var(--font-script);
-  font-size: clamp(40px, 6vw, 82px);
+  font-size: clamp(40px, min(6vw, 10svh), 82px);
   font-weight: 400;
   line-height: 1.1;
   text-align: center;
@@ -190,23 +194,146 @@
   }
 }
 
-@media (max-width: 639px) {
+/* Limit the crop on wide, short screens so the group stays in frame. */
+@media (width >= 640px) and (height > 500px) {
   .department-detail-hero {
-    min-height: 440px;
+    max-width: calc(2.1 * var(--hero-space));
+    margin-inline: auto;
+  }
+
+  [data-layout="board"] .department-detail-hero {
+    aspect-ratio: 2 / 1;
+  }
+
+  [data-layout="board"] .department-detail-hero-image {
+    left: auto;
+    width: 64%;
+  }
+
+  [data-layout="board"] .department-detail-hero::after {
+    background:
+      linear-gradient(to top, #000, transparent 32%),
+      linear-gradient(to right, #000 36%, rgb(0 0 0 / 10%) 48%, transparent 52%);
+  }
+
+  [data-layout="board"] .department-detail-hero-info {
+    width: 40%;
+  }
+}
+
+@media (width < 480px), (width < 640px) and (height > 500px) {
+  .department-detail-hero {
+    flex-direction: column;
+    min-height: 0;
     aspect-ratio: auto;
+    padding-top: 48px;
+  }
+
+  .department-detail-back {
+    top: 0;
+    left: 0;
   }
 
   .department-detail-hero-image {
-    object-position: center top;
-    height: 72%;
+    position: static;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 3 / 2;
+    mask-image: linear-gradient(#000 62%, transparent);
+  }
+
+  [data-layout="board"] .department-detail-hero-image {
+    aspect-ratio: 1.1;
   }
 
   .department-detail-hero::after {
-    background: linear-gradient(180deg, transparent 15%, rgb(0 0 0 / 55%) 45%, #000 75%);
+    display: none;
+  }
+
+  .department-detail-hero-content {
+    flex: none;
+    margin-top: -36px;
+    padding: 0 8px 24px;
   }
 
   .department-detail-hero-info {
-    margin-top: 120px;
-    margin-bottom: 20px;
+    margin: 0 auto 14px;
+    text-align: center;
+  }
+
+  .department-detail-title {
+    font-size: clamp(36px, 10vw, 40px);
+  }
+}
+
+/* Short landscape viewports have room for the photo beside the text. */
+@media (width >= 480px) and (height <= 500px) {
+  .department-detail-hero {
+    align-items: center;
+    aspect-ratio: auto;
+    min-height: var(--hero-space);
+  }
+
+  .department-detail-hero-image {
+    left: auto;
+    width: 45%;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  [data-layout="board"] .department-detail-hero-image {
+    object-fit: cover;
+    object-position: var(--hero-position);
+    width: min(45%, var(--hero-space));
+  }
+
+  .department-detail-hero::after {
+    display: none;
+  }
+
+  .department-detail-back {
+    top: 4px;
+    left: 0;
+  }
+
+  .department-detail-hero-content {
+    width: 55%;
+    padding: 8px 10px 8px 52px;
+  }
+
+  .department-detail-hero-info {
+    margin: 0 auto 8px;
+    text-align: center;
+  }
+
+  .department-detail-description {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  .department-detail-title {
+    font-size: clamp(24px, min(5vw, 9svh), 42px);
+  }
+}
+
+[data-layout="board"] .department-detail-member-image-wrap {
+  aspect-ratio: 2 / 3;
+}
+
+@media (min-width: 768px) {
+  [data-layout="board"] .department-detail-members-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  [data-layout="board"] .department-detail-member {
+    grid-template-columns: clamp(114px, 13.5vw, 174px) minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 639px) {
+  [data-layout="board"] .department-detail-member-name {
+    font-size: clamp(18px, 5.5vw, 22px);
   }
 }

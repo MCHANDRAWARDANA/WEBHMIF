@@ -1,8 +1,13 @@
 import "./LoadingScreen.css";
 
-export default function LoadingScreen() {
+export default function LoadingScreen({ durationMs }) {
   return (
-    <div className="loading-screen" role="status" aria-live="polite">
+    <div
+      className="loading-screen"
+      role="status"
+      aria-live="polite"
+      style={{ "--loading-duration": `${durationMs}ms` }}
+    >
       <div className="loading-screen__content">
         <div className="loading-screen__emblem" aria-hidden="true">
           <span className="loading-screen__ring" />

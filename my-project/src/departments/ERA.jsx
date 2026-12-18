@@ -6,6 +6,7 @@ const department = {
   description:
     "Mengenal lebih dekat gagasan, arah gerak, dan nilai dasar yang kami bawa dalam satu periode kepengurusan.",
   image: "/departments/era/ERA.jpg",
+  heroPosition: "center 85%",
 };
 
 const members = [

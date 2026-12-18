@@ -1,15 +1,8 @@
 import "./WorkPrograms.css";
-import { useState } from "react";
-import ActivityPoster from "../components/common/ActivityPoster";
-import { activities, activityCategories } from "../data/activities";
+import ActivityList from "../components/common/ActivityList";
+import { workPrograms } from "../data/activities";
 
 export default function WorkPrograms() {
-  const [selectedCategory, setSelectedCategory] = useState("ALL");
-  const categories = activityCategories;
-  const programs = activities.filter((activity) =>
-    selectedCategory === "ALL" || activity.category === selectedCategory,
-  );
-
   return (
     <div className="work-page min-h-screen bg-black text-white overflow-hidden">
 
@@ -28,8 +21,8 @@ export default function WorkPrograms() {
           </h1>
 
           <p className="work-hero-description">
-            Ragam kegiatan dan inovasi yang dirancang khusus untuk mendukung
-            perkembangan seluruh mahasiswa Teknik Informatika.
+            Kegiatan HMIF untuk mahasiswa Informatika, dari pendampingan belajar
+            dan kunjungan industri hingga aksi sosial.
           </p>
 
           <a
@@ -70,15 +63,14 @@ export default function WorkPrograms() {
         className="
           bg-black
           text-white
-          px-6
-          md:px-10
-          lg:px-12
+          px-4
+          md:px-6
           py-14
           md:py-16
           lg:py-20
         "
       >
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-[1120px] mx-auto">
           {/* Header */}
           <div
             className="
@@ -104,129 +96,8 @@ export default function WorkPrograms() {
               <span className="program-script not-italic">P</span>
               rogram Kerja <span className="italic text-white">HMIF</span>
             </h2>
-
-            {/* Categories */}
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-              <button
-                type="button"
-                className="min-h-9 rounded-full border border-white/40 px-4 py-1 text-sm"
-                style={{ backgroundColor: selectedCategory === "ALL" ? "#ffffff" : "#222222", color: selectedCategory === "ALL" ? "#111111" : "#ffffff" }}
-                aria-pressed={selectedCategory === "ALL"}
-                onClick={() => setSelectedCategory("ALL")}
-              >
-                Semua
-              </button>
-              {categories.map((category) => (
-                <button
-                  key={category.label}
-                  type="button"
-                  aria-pressed={selectedCategory === category.label}
-                  onClick={() => setSelectedCategory(category.label)}
-                  className="
-                    min-w-[34px]
-                    px-3
-                    py-1
-                    rounded-full
-                    text-xs md:text-sm
-                    font-medium
-                    border
-                    border-transparent
-                    hover:border-white
-                    transition-all
-                  "
-                  style={{
-                    backgroundColor: category.bg,
-                    color: category.text,
-                    boxShadow: selectedCategory === category.label ? "0 0 0 2px #ffffff" : "none",
-                  }}
-                >
-                  {category.label}
-                </button>
-              ))}
-            </div>
           </div>
-
-          {/* Cards */}
-          <div
-            className="
-              mt-10
-              md:mt-12
-              grid
-              grid-cols-1
-              sm:grid-cols-2
-              lg:grid-cols-3
-              gap-5
-              md:gap-6
-            "
-          >
-            {programs.map((program, index) => (
-              <article
-                key={program.id}
-                className="
-                  scroll-reveal
-                  overflow-hidden
-                  rounded-2xl
-                  border
-                  border-white/30
-                  bg-black
-                  hover:-translate-y-1
-                  transition-transform
-                  duration-300
-                "
-                style={{
-                  "--reveal-delay": `${(index % 3) * 120}ms`,
-                }}
-              >
-                {/* Image */}
-                <ActivityPoster activity={program} />
-
-                {/* Content */}
-                <div className="p-5 md:p-6">
-                  {/* Meta */}
-                  <div className="flex items-center gap-2 text-xs md:text-sm text-white/50">
-                    <span className="text-astravia-yellow font-medium">
-                      {program.category}
-                    </span>
-
-                    {program.dateLabel && <>
-                      <span aria-hidden="true">&bull;</span>
-                      <time dateTime={program.dateStart}>{program.dateLabel}</time>
-                    </>}
-                  </div>
-
-                  {/* Title */}
-                  <h3
-                    className="
-                      mt-3
-                      program-display
-                      text-xl
-                      md:text-2xl
-                      leading-tight
-                    "
-                  >
-                    {program.title}
-                  </h3>
-
-                  {/* Description */}
-                  <p
-                    className="
-                      mt-3
-                      text-sm md:text-base
-                      leading-relaxed
-                      text-white/65
-                    "
-                  >
-                    {program.description}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-          {programs.length === 0 && (
-            <p className="py-12 text-center text-white/60" role="status">
-              Belum ada program kerja pada kategori ini.
-            </p>
-          )}
+          <ActivityList items={workPrograms} />
         </div>
       </section>
     </div>

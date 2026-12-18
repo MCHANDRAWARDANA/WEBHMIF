@@ -1,5 +1,6 @@
 import "./Departments.css";
 import { Link } from "react-router-dom";
+import { executiveBoard } from "../data/executiveBoard";
 
 const departments = [
   {
@@ -102,44 +103,23 @@ export default function Departments() {
           ===================================================== */}
 
           <div className="departments-board-grid">
-            {/* Chairman & Vice Chairman */}
-            <div className="departments-board-card departments-board-card--wide scroll-reveal" data-reveal="zoom">
-              <img
-                src="/chairman-vice.jpg"
-                alt="Chairman & Vice Chairman"
-                className="departments-board-image departments-board-image--chairman"
-              />
-
-              <div className="departments-board-label">
-                <h3>Chairman &amp; Vice Chairman</h3>
-              </div>
-            </div>
-
-            {/* Secretary */}
-            <div className="departments-board-card scroll-reveal" data-reveal="left">
-              <img
-                src="/secretary.jpg"
-                alt="Secretary"
-                className="departments-board-image departments-board-image--secretary"
-              />
-
-              <div className="departments-board-label">
-                <h3>Secretary</h3>
-              </div>
-            </div>
-
-            {/* Treasurer */}
-            <div className="departments-board-card scroll-reveal" data-reveal="right">
-              <img
-                src="/treasurer.jpg"
-                alt="Treasurer"
-                className="departments-board-image departments-board-image--treasurer"
-              />
-
-              <div className="departments-board-label">
-                <h3>Treasurer</h3>
-              </div>
-            </div>
+            {executiveBoard.map((board, index) => (
+              <Link
+                key={board.slug}
+                to={board.slug}
+                className={`departments-board-card scroll-reveal${board.slug === "chairman" ? " departments-board-card--wide" : ""}`}
+                data-reveal={["zoom", "left", "right"][index]}
+              >
+                <img
+                  src={board.image}
+                  alt=""
+                  className={`departments-board-image departments-board-image--${board.slug}`}
+                />
+                <div className="departments-board-label">
+                  <h3>{board.name}</h3>
+                </div>
+              </Link>
+            ))}
           </div>
 
           {/* =====================================================

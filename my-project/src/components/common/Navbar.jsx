@@ -1,7 +1,7 @@
 ﻿import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { FaInstagram, FaLinkedinIn, FaYoutube } from "react-icons/fa";
+import SocialLinks from "./SocialLinks";
 import "./Navbar.css";
 
 const menus = [
@@ -36,15 +36,7 @@ export default function Navbar() {
       <div className="site-navbar__main">
         <div className="section-container site-navbar__row">
           <div className="site-navbar__socials">
-            <a href="https://www.youtube.com/@hmiftelkompurwokerto9584" target="_blank" rel="noopener noreferrer" aria-label="YouTube HMIF">
-              <FaYoutube size={18} />
-            </a>
-            <a href="https://www.instagram.com/hmif_telkompurwokerto/" target="_blank" rel="noopener noreferrer" aria-label="Instagram HMIF">
-              <FaInstagram size={18} />
-            </a>
-            <a href="https://www.linkedin.com/company/hmif-it-telkom-purwokerto/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn HMIF">
-              <FaLinkedinIn size={18} />
-            </a>
+            <SocialLinks />
           </div>
           <Link to="/" onClick={closeMenu} className="site-navbar__brand">
             <img src={`${import.meta.env.BASE_URL}logo-hmif.png`} alt="Logo HMIF" width="36" height="36" />

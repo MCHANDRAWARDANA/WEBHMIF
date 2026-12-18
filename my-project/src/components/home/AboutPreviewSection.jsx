@@ -112,7 +112,7 @@ export default function AboutPreviewSection() {
               justify-center
             "
           >
-            <span className="font-serif text-base sm:text-lg lg:text-xl">Visi</span>
+            <span className="font-serif text-base sm:text-lg lg:text-xl [writing-mode:vertical-rl]">Visi</span>
           </div>
 
           <div
@@ -125,7 +125,7 @@ export default function AboutPreviewSection() {
               justify-center
             "
           >
-            <span className="font-serif text-base sm:text-lg lg:text-xl">Misi</span>
+            <span className="font-serif text-base sm:text-lg lg:text-xl [writing-mode:vertical-rl]">Misi</span>
           </div>
         </div>
       </div>

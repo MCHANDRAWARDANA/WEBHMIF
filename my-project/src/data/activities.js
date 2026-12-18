@@ -8,8 +8,20 @@ export const activityCategories = [
   { label: "HID", bg: "#dbdf57", text: "#111111" },
 ];
 
-// Shared by Program Kerja and Berita. Dates follow the supplied posters.
-export const activities = [
+// Kegiatan yang diselenggarakan HMIF. Pengumuman ada di news.js.
+export const workPrograms = [
+  {
+    id: "temu-alumni-2026",
+    category: "ERA",
+    title: "Temu Alumni 2026",
+    dateStart: "2026-11-28",
+    dateLabel: "28 November 2026",
+    description:
+      "Mahasiswa dan alumni Informatika bertemu untuk berbagi pengalaman dan memperluas relasi di Waroenk Ora Umum mulai pukul 18.00 WIB.",
+    image: "/programs/temu-alumni-2026.webp",
+    width: 648,
+    height: 864,
+  },
   {
     id: "responsif-uts-2026",
     category: "HCCB",
@@ -17,9 +29,55 @@ export const activities = [
     dateStart: "2026-10-31",
     dateLabel: "31 Oktober – 1 November 2026",
     description:
-      "Pendampingan belajar menghadapi UTS Ganjil untuk angkatan 2025 dan 2026. Kegiatan berlangsung secara online dan offline dengan semangat A Mosaic of Possibilities.",
+      "Persiapan UTS untuk angkatan 2025 melalui Zoom dan angkatan 2026 di kampus Telkom University Purwokerto.",
     image: "/programs/responsif-uts-2026.png",
     width: 652,
+    height: 856,
+  },
+  {
+    id: "dialpro-informatika-2026",
+    category: "ERA",
+    title: "DIALPRO – Dialog Keprodian Teknik Informatika",
+    description:
+      "Forum mahasiswa untuk menyampaikan pengalaman, kendala, dan usulan perbaikan kepada Program Studi Teknik Informatika.",
+    image: "/programs/dalpro-informatika-2026.png",
+    width: 649,
+    height: 858,
+  },
+  {
+    id: "kunjungan-industri-2026",
+    category: "ERA",
+    title: "Kunjungan Industri Informatika 2026",
+    dateStart: "2026-09-24",
+    dateLabel: "24–26 September 2026",
+    description:
+      "Future Tech Voyage, perjalanan kunjungan industri Informatika dengan rute Purwokerto–Jakarta–Bandung–Purwokerto.",
+    image: "/programs/kunjungan-industri-2026.png",
+    width: 646,
+    height: 856,
+  },
+  {
+    id: "donasi-workshop-panti-2026",
+    category: "HID",
+    title: "Open Donasi Workshop Panti 2026",
+    dateStart: "2026-11-01",
+    dateLabel: "Batas donasi: 1 November 2026",
+    description:
+      "Jejak Daun, Sejuta Karya. Penggalangan donasi untuk Workshop Panti di Panti Asuhan Budi Rahayu, Kober, Purwokerto Barat.",
+    image: "/programs/donasi-workshop-panti-2026.png",
+    width: 645,
+    height: 868,
+  },
+  {
+    id: "donor-darah-2026",
+    category: "HID",
+    title: "Donor Darah Gratis",
+    dateStart: "2026-09-23",
+    dateLabel: "23 September 2026",
+    description:
+      "HMIF bersama Palang Merah Indonesia mengadakan donor darah di lobi DC pukul 09.00–13.00 WIB.",
+    image: "/programs/donor-darah-2026.webp",
+    width: 642,
     height: 856,
   },
   {
@@ -35,52 +93,16 @@ export const activities = [
     height: 864,
   },
   {
-    id: "donasi-workshop-panti-2026",
-    category: "CCO",
-    title: "Open Donasi Workshop Panti 2026",
-    dateStart: "2026-11-01",
-    dateLabel: "Batas donasi: 1 November 2026",
+    id: "fit-n-fun-2026",
+    category: "TDI",
+    title: "Fit n Fun – Mancing Santai Tanpa Batas",
+    dateStart: "2026-05-16",
+    dateLabel: "16 Mei 2026",
     description:
-      "Jejak Daun, Sejuta Karya. Penggalangan donasi untuk Workshop Panti di Panti Asuhan Budi Rahayu, Kober, Purwokerto Barat.",
-    image: "/programs/donasi-workshop-panti-2026.png",
-    width: 645,
-    height: 868,
-  },
-  {
-    id: "dalpro-informatika-2026",
-    category: "CCO",
-    title: "DALPRO: Dialog Keprodian Teknik Informatika",
-    dateStart: null,
-    dateLabel: null,
-    description:
-      "Ruang menyampaikan cerita, tantangan, dan saran demi kemajuan Program Studi Teknik Informatika. Berani beraspirasi, hadirkan solusi.",
-    image: "/programs/dalpro-informatika-2026.png",
-    width: 649,
-    height: 858,
-  },
-  {
-    id: "generatics-2026",
-    category: "HCCB",
-    title: "Open Recruitment Generatics 2026",
-    dateStart: "2026-09-28",
-    dateLabel: "28 September – 12 Oktober 2026",
-    description:
-      "Twinkle, Twinkle, Generatics 2026. Rekrutmen untuk mahasiswa aktif Teknik Informatika angkatan 2026 yang ingin menemukan peran dan berkembang bersama HMIF.",
-    image: "/programs/generatics-2026.png",
-    width: 645,
-    height: 867,
-  },
-  {
-    id: "kunjungan-industri-2026",
-    category: "CCO",
-    title: "Kunjungan Industri Informatika 2026",
-    dateStart: "2026-09-24",
-    dateLabel: "24–26 September 2026",
-    description:
-      "Future Tech Voyage, perjalanan kunjungan industri Informatika dengan rute Purwokerto–Jakarta–Bandung–Purwokerto.",
-    image: "/programs/kunjungan-industri-2026.png",
+      "Mancing bersama di Telaga Deje mulai pukul 09.00 WIB. Peserta bisa membawa alat sendiri atau menyewanya di lokasi.",
+    image: "/programs/fit-n-fun-2026.webp",
     width: 646,
-    height: 856,
+    height: 859,
   },
   {
     id: "podcast-cyber-security-2026",
@@ -96,12 +118,14 @@ export const activities = [
   },
   {
     id: "welcoming-party-informatics-2026",
-    category: "CCO",
+    category: "HCCB",
     title: "Welcoming Party Informatics",
     dateStart: "2026-09-17",
     dateLabel: "17 September 2026",
     description:
       "Kegiatan penyambutan mahasiswa baru Teknik Informatika untuk mengenal lingkungan perkuliahan, HMIF, dan sesama mahasiswa.",
     image: "/wpi.jpg",
+    width: 2432,
+    height: 1622,
   },
 ];

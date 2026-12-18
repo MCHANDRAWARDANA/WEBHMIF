@@ -35,7 +35,7 @@ const members = [
     image: "/departments/cco/anggotacco5.jpg",
   },
   {
-    name: "MAHARDIKA PUTRA AZLIAN",
+    name: "MAHARDHIKA PUTRA AZLIAN",
     role: "Staff of Department",
     image: "/departments/cco/anggotacco6.jpg",
   },
@@ -50,7 +50,7 @@ const members = [
     image: "/departments/cco/anggotacco8.jpg",
   },
   {
-    name: "MANGGALA PUTRA RADITYA",
+    name: "MANGGALA PATRA RADITYA",
     role: "Staff of Department",
     image: "/departments/cco/anggotacco9.jpg",
   },

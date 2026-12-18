@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { FaInstagram, FaLinkedinIn, FaYoutube } from "react-icons/fa";
+import SocialLinks from "./SocialLinks";
 
 export default function Footer() {
   const handleScrollTop = () => {
@@ -27,38 +27,7 @@ export default function Footer() {
 
             {/* Social */}
             <div className="flex gap-4 mt-4">
-              {/* YouTube */}
-              <a
-                href="https://www.youtube.com/@hmiftelkompurwokerto9584"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="YouTube HMIF Telkom University Purwokerto"
-                className="hover:text-astravia-yellow transition-colors"
-              >
-                <FaYoutube size={18} />
-              </a>
-
-              {/* Instagram */}
-              <a
-                href="https://www.instagram.com/hmif_telkompurwokerto/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram HMIF Telkom University Purwokerto"
-                className="hover:text-astravia-yellow transition-colors"
-              >
-                <FaInstagram size={18} />
-              </a>
-
-              {/* LinkedIn */}
-              <a
-                href="https://www.linkedin.com/company/hmif-it-telkom-purwokerto/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn HMIF Telkom University Purwokerto"
-                className="hover:text-astravia-yellow transition-colors"
-              >
-                <FaLinkedinIn size={18} />
-              </a>
+              <SocialLinks />
             </div>
           </div>
 

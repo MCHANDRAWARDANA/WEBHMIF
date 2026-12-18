@@ -1,25 +1,5 @@
 import ScrollReveal from "../common/ScrollReveal";
-
-const stats = [
-  {
-    value: "06",
-    title: "Divisi",
-    description:
-      "HMIF (Himpunan Mahasiswa Teknik Informatika) Telkom University Purwokerto hadir sebagai wadah berkembang, berinovasi, dan berkarya bagi seluruh mahasiswa Teknik Informatika.",
-  },
-  {
-    value: "56",
-    title: "Anggota Aktif",
-    description:
-      "Mahasiswa Teknik Informatika Telkom University Purwokerto yang aktif berkontribusi dalam berbagai kegiatan dan pengembangan organisasi.",
-  },
-  {
-    value: "99+",
-    title: "Kegiatan",
-    description:
-      "Berbagai aktivitas dan program yang menjadi wadah mahasiswa untuk berkembang, berkarya, dan berkolaborasi.",
-  },
-];
+import { stats } from "../../data/stats";
 
 export default function StatsSection() {
   return (
@@ -35,7 +15,7 @@ export default function StatsSection() {
       >
         {stats.map((stat, index) => (
           <ScrollReveal
-            key={stat.title}
+            key={stat.label}
             delay={index * 100}
             className="
               px-8
@@ -88,7 +68,7 @@ export default function StatsSection() {
               text-astravia-yellow
             "
             >
-              {stat.title}
+              {stat.label}
             </h3>
 
             <p
@@ -101,7 +81,7 @@ export default function StatsSection() {
               text-white/80
             "
             >
-              {stat.description}
+              {stat.homeDescription}
             </p>
           </ScrollReveal>
         ))}

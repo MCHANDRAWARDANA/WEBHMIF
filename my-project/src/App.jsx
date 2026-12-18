@@ -1,11 +1,13 @@
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import "./components/common/PageHeroTitle.css";
 
 import LoadingScreen from "./components/common/LoadingScreen";
 import ScrollMotion from "./components/common/ScrollMotion";
 import Navbar from "./components/common/Navbar";
 import Footer from "./components/common/Footer";
+import DepartmentDetail from "./components/common/DepartmentDetail";
+import { executiveBoard } from "./data/executiveBoard";
 
 import Home from "./pages/Home";
 import About from "./pages/About";
@@ -21,13 +23,15 @@ import HCCB from "./departments/HCCB";
 import HID from "./departments/HID";
 import TDI from "./departments/TDI";
 
+const LOADING_DURATION_MS = 1000;
+
 // =========================
 // SCROLL TO TOP
 // =========================
 function ScrollToTop() {
   const { pathname } = useLocation();
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     window.scrollTo({
       top: 0,
       left: 0,
@@ -41,14 +45,14 @@ function ScrollToTop() {
 export default function App() {
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     const timeoutId = window.setTimeout(() => {
       document.body.style.overflow = previousOverflow;
       setIsLoading(false);
-    }, 3000);
+    }, LOADING_DURATION_MS);
 
     return () => {
       window.clearTimeout(timeoutId);
@@ -58,7 +62,7 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      {isLoading && <LoadingScreen />}
+      {isLoading && <LoadingScreen durationMs={LOADING_DURATION_MS} />}
       {/* =====================================================
           GLOBAL WRAPPER
           - w-full       : selalu mengikuti lebar layar
@@ -105,6 +109,14 @@ export default function App() {
             {/* =========================
                 DEPARTMENT PAGE
             ========================== */}
+
+            {executiveBoard.map((board) => (
+              <Route
+                key={board.slug}
+                path={`/departemen/${board.slug}`}
+                element={<DepartmentDetail department={board} members={board.members} layout="board" />}
+              />
+            ))}
 
             <Route path="/departemen/cco" element={<CCO />} />
 

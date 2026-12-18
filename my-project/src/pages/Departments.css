@@ -177,6 +177,7 @@
 .departments-page .departments-board-card {
   position: relative;
   width: 100%;
+  text-decoration: none;
   overflow: hidden;
   background: #111111;
   /* dipakai untuk ukuran teks label (satuan cqw) */
@@ -254,6 +255,11 @@
   text-align: center;
   color: #FEFFFF;
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+  transition: color 0.2s ease;
+}
+
+.departments-page .departments-board-card:is(:hover, :focus-visible) h3 {
+  color: #fee83c;
 }
 
 .departments-page .departments-board-card--wide .departments-board-label h3 {
@@ -286,7 +292,8 @@
   transform: translateY(-3px);
 }
 
-.departments-page .departments-card:focus-visible {
+.departments-page .departments-card:focus-visible,
+.departments-page .departments-board-card:focus-visible {
   outline: 2px solid #FEFFFF;
   outline-offset: 3px;
 }

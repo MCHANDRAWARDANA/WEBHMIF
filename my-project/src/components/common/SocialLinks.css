@@ -1,0 +1,31 @@
+.social-logo {
+  display: block;
+  width: 22px;
+  height: 22px;
+  color: white;
+  transition: transform 160ms ease;
+}
+
+a:is(:hover, :focus-visible) .social-logo {
+  transform: scale(1.1);
+}
+
+.social-logo--youtube {
+  width: 26px;
+  color: #ff0033;
+  background: linear-gradient(white, white) center / 48% 48% no-repeat;
+}
+
+.social-logo--instagram {
+  padding: 1.5px;
+  border-radius: 27%;
+  background:
+    radial-gradient(circle at 28% 105%, #ffdc80, #fcaf45 20%, transparent 55%),
+    linear-gradient(40deg, #fd5949 15%, #e1306c 45%, #c13584 65%, #5851db);
+}
+
+.social-logo--linkedin {
+  padding: 3px;
+  border-radius: 2px;
+  background: #0a66c2;
+}

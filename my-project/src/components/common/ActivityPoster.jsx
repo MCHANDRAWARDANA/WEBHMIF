@@ -2,10 +2,12 @@ import "./ActivityPoster.css";
 
 export default function ActivityPoster({ activity }) {
   const source = `${import.meta.env.BASE_URL}${activity.image.replace(/^\//, "")}`;
+  const landscape = activity.width > activity.height;
 
   return (
     <a
-      className="activity-poster"
+      className={landscape ? "activity-poster activity-poster--landscape" : "activity-poster"}
+      style={landscape ? { "--poster-backdrop": `url("${source}")` } : undefined}
       href={source}
       target="_blank"
       rel="noopener noreferrer"

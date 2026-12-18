@@ -1,4 +1,5 @@
 import "./About.css";
+import { stats } from "../data/stats";
 
 export default function About() {
   const missions = [
@@ -7,24 +8,6 @@ export default function About() {
     "Mewadahi pengembangan diri yang adaptif dan responsif, serta mendorong minat dan bakat mahasiswa Teknik Informatika di bidang akademik maupun non-akademik.",
     "Mengembangkan komunikasi yang efektif kepada seluruh Mahasiswa Teknik Informatika dan Akademik Program Studi Teknik Informatika serta pihak eksternal terkait.",
     "Mengembangkan kreativitas, inovasi, interaktivitas dalam penyampaian informasi untuk menjadikan HMIF sebagai media informasi yang menarik dan bermanfaat.",
-  ];
-
-  const stats = [
-    {
-      number: "07",
-      label: "Divisi",
-      text: "HMIF hadir sebagai wadah berkembang, berinovasi, dan berkarya bagi seluruh mahasiswa Teknik Informatika.",
-    },
-    {
-      number: "56",
-      label: "Anggota Aktif",
-      text: "Mahasiswa aktif yang menjadi bagian dari perjalanan dan perkembangan HMIF Telkom University Purwokerto.",
-    },
-    {
-      number: "99+",
-      label: "Divisi",
-      text: "Beragam perjalanan, kegiatan, dan kontribusi yang terus berkembang dalam setiap periode kepengurusan.",
-    },
   ];
 
   const logoMeanings = [
@@ -247,7 +230,7 @@ export default function About() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3">
           {stats.map((stat, index) => (
             <div
-              key={stat.number}
+              key={stat.label}
               data-reveal="zoom"
               style={{ "--reveal-delay": `${index * 120}ms` }}
               className={`
@@ -278,7 +261,7 @@ export default function About() {
                     text-astravia-yellow
                   "
                 >
-                  {stat.number}
+                  {stat.value}
                 </span>
               </div>
 
@@ -302,7 +285,7 @@ export default function About() {
                   max-w-sm
                 "
               >
-                {stat.text}
+                {stat.aboutDescription}
               </p>
             </div>
           ))}

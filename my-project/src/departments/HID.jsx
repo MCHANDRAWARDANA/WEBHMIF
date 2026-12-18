@@ -6,6 +6,7 @@ const department = {
   description:
     "Mengenal lebih dekat gagasan, arah gerak, dan nilai dasar yang kami bawa dalam satu periode kepengurusan.",
   image: "/departments/hid/HID.jpg",
+  heroPosition: "center 40%",
 };
 
 // Ganti "name" dan "role" sesuai anggota.

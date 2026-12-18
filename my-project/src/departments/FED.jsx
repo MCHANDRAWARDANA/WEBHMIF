@@ -6,6 +6,7 @@ const department = {
   description:
     "Mengenal lebih dekat gagasan, arah gerak, dan nilai dasar yang kami bawa dalam satu periode kepengurusan.",
   image: "/departments/fed/FED.jpg",
+  heroPosition: "center 25%",
 };
 
 // Ganti "name" dan "role" sesuai anggota.

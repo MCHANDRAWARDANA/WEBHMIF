@@ -11,6 +11,21 @@
   object-fit: contain;
 }
 
+.activity-poster--landscape {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.activity-poster--landscape::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  z-index: -1;
+  background: var(--poster-backdrop) center / cover;
+  filter: blur(14px) brightness(0.55);
+}
+
 .activity-poster:focus-visible {
   outline: 3px solid #fee83c;
   outline-offset: -3px;
